@@ -99,18 +99,16 @@ class CustomSliverAppBar extends StatelessWidget {
                 10.height,
                 MyButton(
                   onTap: () {
-                    context.push(AppRoutes.trailerScreen,
-                        extra: {'videoId': videoId});
+                    if (!videoId.isEmptyOrNull) {
+                      context.push(AppRoutes.trailerScreen,
+                          extra: {'videoId': videoId});
+                    }
                   },
                   backgroundColor: Colors.transparent,
                   borderColor: AppColors.blueColor,
                   height: 50,
                   width: double.infinity,
-                  text: isTrailerLoading
-                      ? "Loading..."
-                      : videoId != null
-                          ? "Watch Trailer"
-                          : "Trailer not found",
+                  text: "",
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -125,7 +123,7 @@ class CustomSliverAppBar extends StatelessWidget {
                               ? "Loading..."
                               : videoId != null
                                   ? "Watch Trailer"
-                                  : "Trailer not found",
+                                  : "Trailer not available",
                           style: const TextStyle(color: AppColors.white),
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.ellipsis,

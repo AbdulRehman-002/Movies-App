@@ -145,7 +145,7 @@ class AppRouter {
             return PageTransitions.fade(
               context,
               state,
-              const Scaffold(body: Text('Video ID not found')),
+              const Scaffold(body: Center(child: Text('Video ID not found'))),
             );
           },
         ),
