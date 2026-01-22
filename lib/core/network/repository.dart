@@ -82,6 +82,48 @@ class Repository {
     return null;
   }
 
+  /// Get Genre Image (random movie backdrop from genre)
+  Future<MovieResponseModel?> getGenreImage(int genreId) async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.discoverApi,
+        queryParam: {
+          'api_key': ApiConstants().apiKey,
+          'with_genres': genreId.toString(),
+          'sort_by': 'popularity.desc',
+          'page': '1',
+        },
+      );
+      if (response.statusCode == 200) {
+        return compute(upcomingMoviesResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
+  /// Search Movies
+  Future<MovieResponseModel?> searchMovies(String query, {int page = 1}) async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.searchApi,
+        queryParam: {
+          'api_key': ApiConstants().apiKey,
+          'query': query,
+          'page': page.toString(),
+          'language': 'en-US',
+        },
+      );
+      if (response.statusCode == 200) {
+        return compute(upcomingMoviesResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
   ///
   MovieResponseModel upcomingMoviesResponseData(dynamic data) {
     final MovieResponseModel res = MovieResponseModel.fromJson(data);

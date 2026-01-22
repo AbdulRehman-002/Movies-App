@@ -14,4 +14,24 @@ class AppComponents {
       SizedBox(height: 15)
     ],
   );
+
+  Widget imageErrorWidget() {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.greyColor.withValues(alpha: 0.1),
+            AppColors.greyColor.withValues(alpha: 0.4),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Icon(
+        Icons.broken_image,
+        color: AppColors.white,
+        size: 40,
+      ),
+    );
+  }
 }

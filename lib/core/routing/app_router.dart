@@ -66,11 +66,35 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.booking,
-          pageBuilder: (context, state) => PageTransitions.fade(
-            context,
-            state,
-            SeatBookingScreen(),
-          ),
+          pageBuilder: (context, state) {
+            Map<String, dynamic>? extra =
+                state.extra as Map<String, dynamic>? ?? {};
+            MovieModel movie;
+            if (extra['movie'] != null && extra['movie'] is MovieModel) {
+              movie = extra['movie'] as MovieModel;
+            } else {
+              movie = MovieModel(
+                  id: 0,
+                  originalTitle: 'Unknown',
+                  overview: 'No overview available',
+                  posterPath: null,
+                  backdropPath: null,
+                  releaseDate: '',
+                  voteAverage: 0.0,
+                  adult: false,
+                  genreIds: [],
+                  originalLanguage: '',
+                  popularity: 0,
+                  title: '',
+                  video: false,
+                  voteCount: 0);
+            }
+            return PageTransitions.fade(
+              context,
+              state,
+              SeatBookingScreen(movie: movie),
+            );
+          },
         ),
         GoRoute(
           path: AppRoutes.movieDetails,
@@ -121,7 +145,7 @@ class AppRouter {
             return PageTransitions.fade(
               context,
               state,
-              const Center(child: Text('Video ID not found')),
+              const Scaffold(body: Text('Video ID not found')),
             );
           },
         ),

@@ -19,21 +19,26 @@ class GenreModel {
   final int id;
   final String name;
   final Color color;
+  final String? imageUrl;
+
   GenreModel({
     required this.id,
     required this.name,
     required this.color,
+    this.imageUrl,
   });
 
   GenreModel copyWith({
     int? id,
     String? name,
     Color? color,
+    String? imageUrl,
   }) {
     return GenreModel(
       id: id ?? this.id,
       name: name ?? this.name,
       color: color ?? this.color,
+      imageUrl: imageUrl ?? this.imageUrl,
     );
   }
 

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:movies/core/constants/api_constants.dart';
 import 'package:movies/core/constants/app_colors.dart';
 import 'package:movies/core/routing/app_routes.dart';
+import 'package:movies/core/widgets/app_components.dart';
 import 'package:movies/features/watch/domain/entities/movie_entity.dart';
 
 class MovieContainer extends StatelessWidget {
@@ -59,16 +60,17 @@ class MovieContainer extends StatelessWidget {
             child: Hero(
               tag: imagePath,
               child: CachedNetworkImage(
-                imageUrl: imageUrl,
-                fit: BoxFit.fill,
-                progressIndicatorBuilder: (context, url, progress) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      value: progress.progress,
-                    ),
-                  );
-                },
-              ),
+                  imageUrl: imageUrl,
+                  fit: BoxFit.fill,
+                  progressIndicatorBuilder: (context, url, progress) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        value: progress.progress,
+                      ),
+                    );
+                  },
+                  errorWidget: (context, url, error) =>
+                      AppComponents().imageErrorWidget()),
             ),
           ),
         ),

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movies/core/constants/app_colors.dart';
 import 'package:movies/core/injection/injection_container.dart';
 import 'package:movies/features/watch/presentation/bloc/watch_bloc.dart';
+import 'package:movies/features/watch/presentation/components/all_genres_view.dart';
 import 'package:movies/features/watch/presentation/components/movie_container.dart';
+import 'package:movies/features/watch/presentation/components/my_app_bar.dart';
+import 'package:movies/features/watch/presentation/components/search_component.dart';
 import 'package:nb_utils/nb_utils.dart';
 
 class WatchScreen extends StatefulWidget {
@@ -23,6 +25,7 @@ class _WatchScreenState extends State<WatchScreen> {
     _bloc = sl<WatchBloc>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
+        _bloc.add(const LoadGenres());
         _bloc.add(const LoadUpcomingMovies());
       }
     });
@@ -53,10 +56,8 @@ class _WatchScreenState extends State<WatchScreen> {
     return BlocProvider<WatchBloc>.value(
       value: _bloc,
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Upcoming Movies'),
-          backgroundColor: AppColors.primaryColor,
-          foregroundColor: AppColors.white,
+        appBar: MyAppBar(
+          searchController: _bloc.searchController,
         ),
         body: BlocConsumer<WatchBloc, WatchState>(
           bloc: _bloc,
@@ -71,6 +72,34 @@ class _WatchScreenState extends State<WatchScreen> {
             }
           },
           builder: (context, state) {
+            // Show search results when there's a search query
+            if (state.isSearchActive &&
+                state is WatchLoaded &&
+                state.searchQuery != null &&
+                state.searchQuery!.isNotEmpty) {
+              if (state.isSearchLoading) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (state.searchResults.isNotEmpty) {
+                return SearchComponent();
+              } else {
+                return const Center(
+                  child: Text(
+                    "No movies found",
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                );
+              }
+            }
+
+            // Show genres view when search is active but no query
+            if (state.isSearchActive) {
+              if (state is WatchLoaded && state.genres.isNotEmpty) {
+                return AllGenresView(genres: state.genres);
+              } else {
+                return const Center(child: CircularProgressIndicator());
+              }
+            }
+
             if (state is WatchInitial ||
                 (state is WatchLoading && state.isFirstFetch)) {
               return const Center(child: CircularProgressIndicator());

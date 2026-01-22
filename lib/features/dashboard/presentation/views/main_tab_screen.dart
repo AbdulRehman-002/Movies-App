@@ -15,8 +15,10 @@ class MainTabScreen extends StatelessWidget {
   final List<Widget> screens = [
     DashboardScreen(),
     const WatchScreen(),
-    const Center(child: Text('Media Library Screen')),
-    const Center(child: Text('More Screen')),
+    Scaffold(
+        body: const Center(child: Text('Media Library Screen In Progress...'))),
+    Scaffold(
+        body: const Center(child: Text('More Library Screen In Progress...'))),
   ];
 
   @override

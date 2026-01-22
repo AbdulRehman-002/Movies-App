@@ -59,7 +59,11 @@ Future<void> init() async {
 
   // Blocs
   sl.registerFactory(() => DashboardBloc());
-  sl.registerFactory(() => WatchBloc(getUpcomingMoviesUseCase: sl()));
+  sl.registerFactory(() => WatchBloc(
+        getUpcomingMoviesUseCase: sl(),
+        getGenresUseCase: sl(),
+        repository: Repository.instance,
+      ));
   sl.registerFactory(() => MovieDetailBloc(
         getGenresUseCase: sl(),
         repository: Repository.instance,

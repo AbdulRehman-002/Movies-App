@@ -24,31 +24,26 @@ class SeatLayoutWidget extends StatelessWidget {
       constrained: true,
       child: Column(
         children: [
-          ...List<int>.generate(stateModel.rows, (rowI) => rowI)
-              .map<Row>(
-                (rowI) => Row(
-                  children: [
-                    ...List<int>.generate(stateModel.cols, (colI) => colI)
-                        .map<SeatWidget>((colI) => SeatWidget(
-                              model: SeatModel(
-                                seatState: stateModel.currentSeatsState[rowI]
-                                    [colI],
-                                rowI: rowI,
-                                colI: colI,
-                                seatSvgSize: stateModel.seatSvgSize,
-                                pathSelectedSeat: stateModel.pathSelectedSeat,
-                                pathDisabledSeat: stateModel.pathDisabledSeat,
-                                pathSoldSeat: stateModel.pathSoldSeat,
-                                pathUnSelectedSeat:
-                                    stateModel.pathUnSelectedSeat,
-                              ),
-                              onSeatStateChanged: onSeatStateChanged,
-                            ))
-                        .toList()
-                  ],
-                ),
-              )
-              .toList()
+          ...List<int>.generate(stateModel.rows, (rowI) => rowI).map<Row>(
+            (rowI) => Row(
+              children: [
+                ...List<int>.generate(stateModel.cols, (colI) => colI)
+                    .map<SeatWidget>((colI) => SeatWidget(
+                          model: SeatModel(
+                            seatState: stateModel.currentSeatsState[rowI][colI],
+                            rowI: rowI,
+                            colI: colI,
+                            seatSvgSize: stateModel.seatSvgSize,
+                            pathSelectedSeat: stateModel.pathSelectedSeat,
+                            pathDisabledSeat: stateModel.pathDisabledSeat,
+                            pathSoldSeat: stateModel.pathSoldSeat,
+                            pathUnSelectedSeat: stateModel.pathUnSelectedSeat,
+                          ),
+                          onSeatStateChanged: onSeatStateChanged,
+                        ))
+              ],
+            ),
+          )
         ],
       ),
     );
