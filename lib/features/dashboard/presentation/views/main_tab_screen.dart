@@ -16,7 +16,7 @@ class MainTabScreen extends StatelessWidget {
     DashboardScreen(),
     const WatchScreen(),
     const Center(child: Text('Media Library Screen')),
-    SeatBookingView()
+    const Center(child: Text('More Screen')),
   ];
 
   @override

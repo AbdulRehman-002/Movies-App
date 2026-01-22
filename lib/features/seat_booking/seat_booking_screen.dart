@@ -10,14 +10,14 @@ import 'package:movies/core/seat_booking/widgets/seat_layout_widget.dart';
 import 'package:movies/core/widgets/button.dart';
 import 'package:nb_utils/nb_utils.dart';
 
-class SeatBookingView extends StatefulWidget {
-  const SeatBookingView({super.key});
+class SeatBookingScreen extends StatefulWidget {
+  const SeatBookingScreen({super.key});
 
   @override
-  State<SeatBookingView> createState() => _SeatBookingViewState();
+  State<SeatBookingScreen> createState() => _SeatBookingScreenState();
 }
 
-class _SeatBookingViewState extends State<SeatBookingView> {
+class _SeatBookingScreenState extends State<SeatBookingScreen> {
   Set<SeatNumber> selectedSeats = {};
   late List<List<SeatState>> seatArrangement;
 

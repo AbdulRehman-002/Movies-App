@@ -98,7 +98,7 @@ class _WatchScreenState extends State<WatchScreen> {
                     final movie = state.previousMovies![index];
                     return MovieContainer(movie: movie).paddingBottom(20);
                   },
-                ),
+                ).paddingSymmetric(vertical: 16),
               );
             }
 
@@ -146,7 +146,7 @@ class _WatchScreenState extends State<WatchScreen> {
                     final movie = state.movies[index];
                     return MovieContainer(movie: movie).paddingBottom(20);
                   },
-                ),
+                ).paddingSymmetric(vertical: 16),
               );
             }
 
@@ -158,8 +158,7 @@ class _WatchScreenState extends State<WatchScreen> {
                 },
                 child: ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(
-                    parent: BouncingScrollPhysics(),
-                  ),
+                      parent: BouncingScrollPhysics()),
                   controller: _scrollController,
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   cacheExtent: 500,
@@ -175,7 +174,7 @@ class _WatchScreenState extends State<WatchScreen> {
                     final movie = state.oldMovies[index];
                     return MovieContainer(movie: movie).paddingBottom(20);
                   },
-                ),
+                ).paddingSymmetric(vertical: 16),
               );
             }
 
