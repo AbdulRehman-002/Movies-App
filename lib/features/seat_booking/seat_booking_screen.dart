@@ -8,16 +8,18 @@ import 'package:movies/core/seat_booking/model/seat_booking_layout_model.dart';
 import 'package:movies/core/seat_booking/seat_booking_utils/seat_state.dart';
 import 'package:movies/core/seat_booking/widgets/seat_layout_widget.dart';
 import 'package:movies/core/widgets/button.dart';
+import 'package:movies/features/watch/data/models/movie_model.dart';
 import 'package:nb_utils/nb_utils.dart';
 
-class SeatBookingView extends StatefulWidget {
-  const SeatBookingView({super.key});
+class SeatBookingScreen extends StatefulWidget {
+  final MovieModel movie;
+  const SeatBookingScreen({super.key, required this.movie});
 
   @override
-  State<SeatBookingView> createState() => _SeatBookingViewState();
+  State<SeatBookingScreen> createState() => _SeatBookingScreenState();
 }
 
-class _SeatBookingViewState extends State<SeatBookingView> {
+class _SeatBookingScreenState extends State<SeatBookingScreen> {
   Set<SeatNumber> selectedSeats = {};
   late List<List<SeatState>> seatArrangement;
 
@@ -64,10 +66,26 @@ class _SeatBookingViewState extends State<SeatBookingView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: AppColors.primaryColor,
         automaticallyImplyLeading: false,
         titleSpacing: 0,
+        leading: InkWell(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Icon(
+              Icons.arrow_back_ios_new,
+              color: Colors.white,
+            )),
         centerTitle: true,
-        title: Text("Movie Ttile"),
+        title: Text(
+          widget.movie.title,
+          style: TextStyle(
+            color: AppColors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
       body: SafeArea(
         child: Column(

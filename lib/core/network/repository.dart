@@ -5,7 +5,10 @@ import 'package:movies/core/constants/error_messages.dart';
 import 'package:movies/core/constants/http_status_codes.dart';
 import 'package:movies/core/errors/exceptions.dart';
 import 'package:movies/core/network/network_helper.dart';
+import 'package:movies/features/watch/data/models/genre_response_model.dart';
+import 'package:movies/features/watch/data/models/movie_images_model.dart';
 import 'package:movies/features/watch/data/models/movie_response_model.dart';
+import 'package:movies/features/watch/data/models/trailer_model.dart';
 
 class Repository {
   static Repository instance = Repository._();
@@ -31,9 +34,117 @@ class Repository {
     return null;
   }
 
+  /// Get Genres
+  Future<GenreResponseModel?> getGenres() async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.genreListApi,
+        queryParam: {'api_key': ApiConstants().apiKey},
+      );
+      if (response.statusCode == 200) {
+        return compute(genreResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
+  /// Get Movie Trailers
+  Future<TrailerResponseModel?> getMovieTrailers(int movieId) async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.movieTrailerVideosApi(movieId.toString()),
+        queryParam: {'api_key': ApiConstants().apiKey},
+      );
+      if (response.statusCode == 200) {
+        return compute(trailerResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
+  /// Get Movie Images
+  Future<MovieImagesResponse?> getMovieImages(int movieId) async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.movieImagesApi(movieId.toString()),
+        queryParam: {'api_key': ApiConstants().apiKey},
+      );
+      if (response.statusCode == 200) {
+        return compute(movieImagesResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
+  /// Get Genre Image (random movie backdrop from genre)
+  Future<MovieResponseModel?> getGenreImage(int genreId) async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.discoverApi,
+        queryParam: {
+          'api_key': ApiConstants().apiKey,
+          'with_genres': genreId.toString(),
+          'sort_by': 'popularity.desc',
+          'page': '1',
+        },
+      );
+      if (response.statusCode == 200) {
+        return compute(upcomingMoviesResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
+  /// Search Movies
+  Future<MovieResponseModel?> searchMovies(String query, {int page = 1}) async {
+    try {
+      final response = await _netWorkHelper.get(
+        url: ApiConstants.searchApi,
+        queryParam: {
+          'api_key': ApiConstants().apiKey,
+          'query': query,
+          'page': page.toString(),
+          'language': 'en-US',
+        },
+      );
+      if (response.statusCode == 200) {
+        return compute(upcomingMoviesResponseData, response.data);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+    return null;
+  }
+
   ///
   MovieResponseModel upcomingMoviesResponseData(dynamic data) {
     final MovieResponseModel res = MovieResponseModel.fromJson(data);
+    return res;
+  }
+
+  ///
+  GenreResponseModel genreResponseData(dynamic data) {
+    final GenreResponseModel res = GenreResponseModel.fromJson(data);
+    return res;
+  }
+
+  ///
+  TrailerResponseModel trailerResponseData(dynamic data) {
+    final TrailerResponseModel res = TrailerResponseModel.fromMap(data);
+    return res;
+  }
+
+  ///
+  MovieImagesResponse movieImagesResponseData(dynamic data) {
+    final MovieImagesResponse res = MovieImagesResponse.fromMap(data);
     return res;
   }
 

@@ -4,9 +4,14 @@ import 'package:movies/core/network/network_helper.dart';
 import 'package:movies/core/network/repository.dart';
 import 'package:movies/core/routing/app_router.dart';
 import 'package:movies/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:movies/features/movie_details/presentation/bloc/movie_detail_bloc.dart';
+import 'package:movies/features/watch/data/datasources/genre_remote_data_source.dart';
 import 'package:movies/features/watch/data/datasources/watch_remote_data_source.dart';
+import 'package:movies/features/watch/data/repositories/genre_repository_impl.dart';
 import 'package:movies/features/watch/data/repositories/watch_repository_impl.dart';
+import 'package:movies/features/watch/domain/repositories/genre_repository.dart';
 import 'package:movies/features/watch/domain/repositories/watch_repository.dart';
+import 'package:movies/features/watch/domain/usecases/get_genres_usecase.dart';
 import 'package:movies/features/watch/domain/usecases/get_upcoming_movies_usecase.dart';
 import 'package:movies/features/watch/presentation/bloc/watch_bloc.dart';
 
@@ -36,16 +41,31 @@ Future<void> init() async {
   sl.registerLazySingleton<WatchRemoteDataSource>(
     () => WatchRemoteDataSourceImpl(repository: Repository.instance),
   );
+  sl.registerLazySingleton<GenreRemoteDataSource>(
+    () => GenreRemoteDataSourceImpl(repository: Repository.instance),
+  );
 
   // Repositories
   sl.registerLazySingleton<WatchRepository>(
     () => WatchRepositoryImpl(remoteDataSource: sl()),
   );
+  sl.registerLazySingleton<GenreRepository>(
+    () => GenreRepositoryImpl(remoteDataSource: sl()),
+  );
 
   // Use cases
   sl.registerLazySingleton(() => GetUpcomingMoviesUseCase(sl()));
+  sl.registerLazySingleton(() => GetGenresUseCase(sl()));
 
   // Blocs
   sl.registerFactory(() => DashboardBloc());
-  sl.registerFactory(() => WatchBloc(getUpcomingMoviesUseCase: sl()));
+  sl.registerFactory(() => WatchBloc(
+        getUpcomingMoviesUseCase: sl(),
+        getGenresUseCase: sl(),
+        repository: Repository.instance,
+      ));
+  sl.registerFactory(() => MovieDetailBloc(
+        getGenresUseCase: sl(),
+        repository: Repository.instance,
+      ));
 }
